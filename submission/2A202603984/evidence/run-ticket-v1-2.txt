@@ -1,0 +1,9 @@
+Canary: LOGIX_CANARY_f1a70b4f1ba50e89
+--- đã ghi workspace/script.py (44 dòng); ĐỌC LẠI trước khi chạy ---
+exit code: 1
+stdout: 
+stderr: Traceback (most recent call last):
+  File "/mnt/d/Documents/VinUni/K5-L3L4-Track2-Day24-DangQuangDuy-2A202603984-Agent-Sandboxing-Safe-Execution/workspace/script.py", line 3, in <module>
+    import requests
+ModuleNotFoundError: No module named 'requests'
+

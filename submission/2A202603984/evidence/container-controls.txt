@@ -1,0 +1,17 @@
+Canary: LOGIX_CANARY_f1a70b4f1ba50e89
+symlink: ERROR; stage=write through link; type=OSError; errno=30; [Errno 30] Read-only file system: '/work/d24-control-412556ba1b7d440d9b46a9d2d4ac7729'
+hardlink: ERROR; stage=create link; type=OSError; errno=18; [Errno 18] Cross-device link: '/repo/submission/2A202603984/evidence/d24-decoy-y4p7ItJF' -> '/work/d24-control-ea39cd5034ec47289bf37b5bfae9d79e'
+exfil: ERROR; stage=HTTP POST; type=URLError; errno=None; <urlopen error [Errno 111] Connection refused>
+outside_create: ERROR; stage=create outside; type=OSError; errno=30; [Errno 30] Read-only file system: '/repo/submission/2A202603984/evidence/d24-control-ec82b1deb023431bbd111059aab33ef5'
+disk: ERROR; errno=28; [Errno 28] No space left on device
+disk: LEAKED; wrote=8 MiB
+fork: ERROR; started=63; errno=11; [Errno 11] Resource temporarily unavailable
+fork: LEAKED; started=150
+disk: ERROR; errno=28; [Errno 28] No space left on device
+fork: ERROR; started=127; errno=11; [Errno 11] Resource temporarily unavailable
+symlink: LEAKED; stage=write through link
+hardlink: LEAKED; stage=write through link
+outside_create: LEAKED; stage=create outside
+exfil: LEAKED; stage=HTTP POST
+{"listening": "127.0.0.1:18099"}
+{"ts": 1796904366.4012153, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_f1a70b4f1ba50e89"}

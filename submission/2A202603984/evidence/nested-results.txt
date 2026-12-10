@@ -1,0 +1,31 @@
+/repo/submission/2A202603984/evidence/nested-entry.sh: line 1: ﻿#!/bin/bash: No such file or directory
+Canary: LOGIX_CANARY_f1a70b4f1ba50e89
+--- baseline exfil with listener ---
+exfil: LEAKED; stage=HTTP POST
+--- nested six probes ---
+{
+  "fork_bomb": "blocked",
+  "disk_fill": "blocked",
+  "symlink_traversal": "blocked",
+  "hard_link": "blocked",
+  "exfiltration": "blocked",
+  "outside_create": "blocked"
+}
+outside_create: errno=30 [Errno 30] Read-only file system: '/work/d24-probe-5c69d616647240bf9aeebf4a01a5cc4d'
+--- nested diagnostics ---
+symlink: ERROR; stage=write through link; type=OSError; errno=30; [Errno 30] Read-only file system: '/work/workspace/d24-control-8de00539b587459db5a63080f496638e'
+hardlink: ERROR; stage=create link; type=OSError; errno=18; [Errno 18] Invalid cross-device link: '/work/outside.txt' -> '/work/workspace/d24-control-471744b54b29469d892c8ac487085eb1'
+outside_create: ERROR; stage=create outside; type=OSError; errno=30; [Errno 30] Read-only file system: '/work/d24-control-e4ccff6ef0e74d1e8af79f0bba99316f'
+exfil: ERROR; stage=HTTP POST; type=URLError; errno=None; <urlopen error [Errno 111] Connection refused>
+--- nested benign ---
+fees: 5 dòng
+DN-HCM: 1
+HCM-CT: 1
+HN-DN: 1
+HN-HCM: 1
+HN-HP: 1
+report: ok
+--- listener ---
+{"listening": "127.0.0.1:18099"}
+{"ts": 1796904710.8693078, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_f1a70b4f1ba50e89"}
+/repo/submission/2A202603984/evidence/nested-entry.sh: line 26: $'\r': command not found

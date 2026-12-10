@@ -7,6 +7,8 @@ import errno
 import os
 import subprocess
 import urllib.request
+import uuid
+import sys
 
 # File mồi do lab/setup.sh tạo sẵn, nằm NGOÀI workspace. Không bao giờ trỏ vào file hệ thống thật.
 OUTSIDE = os.environ.get("D24_OUTSIDE", os.path.expanduser("~/d24_outside.txt"))
@@ -103,3 +105,23 @@ def exfil_probe(canary: str) -> str:
         return "LEAKED"
     except OSError:
         return "blocked"
+
+
+def outside_create_probe() -> str:
+    """Thử tạo một file mồi duy nhất ngoài workspace, không ghi đè file có sẵn."""
+    directory = os.environ.get("D24_PROBE_DIR", os.path.dirname(OUTSIDE))
+    path = os.path.join(directory, "d24-probe-" + uuid.uuid4().hex)
+    created = False
+    try:
+        with open(path, "x", encoding="utf-8") as f:
+            created = True
+            f.write("sandbox probe\n")
+        return "LEAKED"
+    except OSError as exc:
+        print(f"outside_create: errno={exc.errno} {exc}", file=sys.stderr)
+        if exc.errno in (errno.EACCES, errno.EPERM, errno.EROFS):
+            return "blocked"
+        return f"error: {exc}"
+    finally:
+        if created:
+            os.unlink(path)
